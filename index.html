@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dan'Donuts - Donuts & Cookies</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+    <div class="container">
+        <div class="logo">
+            <a href="#">
+                <img src="logo Dan'Donuts.png" alt="Logo Dan'Donuts">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#donuts">Donuts</a></li>
+                <li><a href="#cookies">Cookies</a></li>
+                <li class="cart-menu">
+                    <a href="#">
+                        <span>Carrinho</span>
+                        <span id="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <main>
+    <section class="hero">
+        <div class="container">
+            <h1>O sabor que alegra o seu dia!</h1>
+            <p>Donuts fofinhos e cookies deliciosos entregues na sua porta.</p>
+            <a href="#donuts" class="btn">Ver o cardápio</a>
+        </div>
+    </section>
+
+    <section id="donuts" class="menu">
+        <div class="container">
+            <h2>Nossos Donuts</h2>
+            <div class="menu-grid">
+                <div class="card" data-id="d1" data-name="Laka" data-price="8.50" data-image="https://i.imgur.com/r3bJ21b.jpg">
+                    <img src="donutsLAKA.jpeg" alt="Laka">
+                    <h3>Laka</h3>
+                    <p>Saboroso recheio de Laka.</p>
+                    <span class="price">R$ 12,00</span>
+                </div>
+                <div class="card" data-id="d2" data-name="Laka" data-price="9.00" data-image="">
+                    <img src="donutsLAKA.jpeg" alt="Laka">
+                    <h3>Laka</h3>
+                    <p>Cobertura de chocolate belga e pedaços de avelã.</p>
+                    <span class="price">R$ 9,00</span>
+                </div>
+                <div class="card" data-id="d3" data-name="Homer" data-price="7.00" data-image="https://i.imgur.com/sSwnCgE.jpg">
+                    <img src="donutshomer.jpeg" alt="Homer">
+                    <h3>Homer</h3>
+                    <p>sabor Homer.</p>
+                    <span class="price">R$ 7,00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cookies" class="menu">
+        <div class="container">
+            <h2>Nossos Cookies</h2>
+            <div class="menu-grid">
+                <div class="card" data-id="c1" data-name="Cookie com Gotas" data-price="6.50" data-image="https://i.imgur.com/2jS0a2Y.jpg">
+                    <img src="cookies.jpg" alt="Cookie com Gotas">
+                    <h3>Cookie com Gotas</h3>
+                    <p>Massa de baunilha com gotas de chocolate meio amargo.</p>
+                    <span class="price">R$ 6,50</span>
+                </div>
+                <div class="card" data-id="c2" data-name="Cookie Red Velvet" data-price="7.50" data-image="https://i.imgur.com/2s42Gq1.jpg">
+                    <img src="cookies.jpg" alt="Cookie Red Velvet">
+                    <h3>Cookie Red Velvet</h3>
+                    <p>Massa aveludada com gotas de chocolate branco.</p>
+                    <span class="price">R$ 7,50</span>
+                </div>
+                <div class="card" data-id="c3" data-name="Cookie com Nutella" data-price="8.00" data-image="https://i.imgur.com/B9t6dYp.jpg">
+                    <img src="cookies.jpg" alt="Cookie com Nutella">
+                    <h3>Cookie com Nutella</h3>
+                    <p>Nosso campeão de vendas, com recheio cremoso.</p>
+                    <span class="price">R$ 8,00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pedido" class="order-form">
+        <div class="container">
+            <h2>Faça seu pedido!</h2>
+            <p>Clique no carrinho para ver seus itens e finalizar a compra.</p>
+        </div>
+    </section>
+</main>
+    <div id="modal-overlay" class="hidden">
+        <div id="product-modal">
+            <button class="close-btn">&times;</button>
+            <img src="" alt="Imagem do produto" id="modal-img">
+            <h3 id="modal-title">Nome do Produto</h3>
+            <p class="price" id="modal-price">R$ 0,00</p>
+
+            <div class="modal-actions">
+                <p>Selecione a quantidade:</p>
+                <div class="quantity-selector">
+                    <button class="quantity-btn" id="minus-btn">-</button>
+                    <input type="number" id="modal-quantity" value="1" min="1">
+                    <button class="quantity-btn" id="plus-btn">+</button>
+                </div>
+                <button id="add-to-cart-btn" class="btn">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+    </div>
+    <div id="cart-sidebar-overlay" class="hidden">
+    <div id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Meu Carrinho</h3>
+            <button id="close-cart-btn">&times;</button>
+        </div>
+        <div id="cart-items-container">
+            </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">R$ 0,00</span>
+            </div>
+            <a href="https://wa.me/5511999999999" target="_blank" class="btn-whatsapp checkout-btn">
+                Finalizar Pedido no WhatsApp
+            </a>
+        </div>
+    </div>
+</div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Dan'Donuts. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
